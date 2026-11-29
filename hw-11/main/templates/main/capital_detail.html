@@ -1,0 +1,28 @@
+{% extends "main/layout.html" %}
+{% block title %}{{ capital }}{% endblock %}
+{% block content %}
+<h2>Столиця: {{ info.name_uk|default:capital }}</h2>
+{% if info.wiki_img %}<img src="{{ info.wiki_img }}" alt="{{ capital }}" class="photo">{% endif %}
+<table>
+    <tr><th>Назва англійською</th><td>{{ capital }}</td></tr>
+    <tr><th>Країна</th><td><a href="{% url 'country_detail' country.code %}">{{ country.name }}</a></td></tr>
+    {% if info %}
+    <tr><th>Адмін. одиниця</th><td>{{ info.admin|default:"-" }}</td></tr>
+    <tr><th>Населення міста</th><td>{% if info.population %}{{ info.population|floatformat:"0g" }} осіб{% else %}-{% endif %}</td></tr>
+    <tr><th>Координати</th><td>{{ info.lat }}, {{ info.lng }}</td></tr>
+    <tr><th>Висота над рівнем моря</th><td>{% if info.elevation is not None %}{{ info.elevation|floatformat:"0" }} м{% else %}-{% endif %}</td></tr>
+    <tr><th>Часовий пояс</th><td>{{ info.timezone|default:"-" }}</td></tr>
+    {% elif country.latlng %}
+    <tr><th>Координати</th><td>{{ country.latlng|join:", " }}</td></tr>
+    {% endif %}
+    <tr><th>Чия це столиця (за API)</th><td>
+        {% for s in same %}{{ s.name }}{% if not forloop.last %}, {% endif %}{% empty %}-{% endfor %}
+    </td></tr>
+</table>
+{% if info.wiki_text %}
+<h3>Коротко про місто</h3>
+<p>{{ info.wiki_text }}</p>
+{% if info.wiki_url %}<p class="hint"><a href="{{ info.wiki_url }}" target="_blank">Читати у Вікіпедії</a></p>{% endif %}
+{% endif %}
+<p><a href="{% url 'country_detail' country.code %}">&larr; Назад до країни</a></p>
+{% endblock %}

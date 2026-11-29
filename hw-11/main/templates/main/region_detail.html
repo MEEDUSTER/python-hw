@@ -1,0 +1,22 @@
+{% extends "main/layout.html" %}
+{% block title %}{{ region_uk }}{% endblock %}
+{% block content %}
+<h2>Регіон: {{ region_uk }}</h2>
+<table class="small">
+    <tr><th>Назва в API</th><td>{{ region }}</td></tr>
+    <tr><th>Кількість країн</th><td>{{ count }}</td></tr>
+    <tr><th>Населення разом</th><td>{{ population|floatformat:"0g" }} осіб</td></tr>
+    <tr><th>Площа разом</th><td>{{ area|floatformat:"0g" }} км²</td></tr>
+</table>
+{% for sub, items in subregions %}
+<h3>{{ sub }} ({{ items|length }})</h3>
+<ul class="columns">
+    {% for c in items %}
+    <li><a href="{% url 'country_detail' c.code %}">{{ c.name }}</a></li>
+    {% endfor %}
+</ul>
+{% empty %}
+<p>Країн не знайдено.</p>
+{% endfor %}
+<p><a href="{% url 'region_list' %}">&larr; До списку регіонів</a></p>
+{% endblock %}

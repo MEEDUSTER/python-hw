@@ -1,0 +1,32 @@
+{% extends "main/layout.html" %}
+{% block title %}{{ c.name }}{% endblock %}
+{% block content %}
+<h2>{{ c.name }}</h2>
+{% if c.flag %}<img src="{{ c.flag }}" alt="Прапор {{ c.name }}" class="flag">{% endif %}
+<table>
+    <tr><th>Офіційна назва</th><td>{{ c.official|default:"-" }}</td></tr>
+    <tr><th>Код</th><td>{{ c.code }} / {{ c.code2 }}</td></tr>
+    <tr><th>Столиця</th><td>
+        {% if c.capital %}
+            <a href="{% url 'capital_detail' c.code %}">{{ c.capital }}</a>
+        {% else %}немає{% endif %}
+    </td></tr>
+    <tr><th>Регіон</th><td>
+        {% if c.region %}<a href="{% url 'region_detail' c.region %}">{{ region_uk }}</a>{% else %}-{% endif %}
+        {% if c.subregion %}({{ c.subregion }}){% endif %}
+    </td></tr>
+    <tr><th>Населення</th><td>{% if c.population %}{{ c.population|floatformat:"0g" }} осіб{% else %}-{% endif %}</td></tr>
+    <tr><th>Площа</th><td>{% if c.area %}{{ c.area|floatformat:"0g" }} км²{% else %}-{% endif %}</td></tr>
+    <tr><th>Мови</th><td>{{ c.languages|join:", "|default:"-" }}</td></tr>
+    <tr><th>Валюти</th><td>{{ c.currencies|join:", "|default:"-" }}</td></tr>
+    <tr><th>Телефонний код</th><td>{{ c.calling|default:"-" }}</td></tr>
+    <tr><th>Домен</th><td>{{ c.domain|default:"-" }}</td></tr>
+    <tr><th>Часові пояси</th><td>{{ c.timezones|join:", "|default:"-" }}</td></tr>
+    <tr><th>Сусіди</th><td>
+        {% for b in c.borders %}
+            <a href="{% url 'country_detail' b %}">{{ b }}</a>{% if not forloop.last %}, {% endif %}
+        {% empty %}немає{% endfor %}
+    </td></tr>
+</table>
+<p><a href="{% url 'country_list' %}">&larr; До списку країн</a></p>
+{% endblock %}

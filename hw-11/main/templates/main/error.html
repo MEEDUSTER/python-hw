@@ -1,0 +1,9 @@
+{% extends "main/layout.html" %}
+{% block title %}Помилка API{% endblock %}
+{% block content %}
+<h2>Не вдалося отримати дані</h2>
+<p class="error">Сервер з інформацією про країни зараз не відповідає або повернув помилку.
+Спробуйте оновити сторінку трохи пізніше.</p>
+<p class="hint">Деталі: {{ error }}</p>
+<p><a href="{% url 'country_list' %}">На головну</a></p>
+{% endblock %}

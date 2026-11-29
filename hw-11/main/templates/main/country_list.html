@@ -1,0 +1,18 @@
+{% extends "main/layout.html" %}
+{% block content %}
+<h2>Усі країни ({{ countries|length }})</h2>
+<form method="get" class="search">
+    <input type="text" name="q" value="{{ query }}" placeholder="Назва країни англійською">
+    <button type="submit">Знайти</button>
+    {% if query %}<a href="{% url 'country_list' %}">Скинути</a>{% endif %}
+</form>
+{% if countries %}
+<ul class="columns">
+    {% for c in countries %}
+    <li><a href="{% url 'country_detail' c.code %}">{{ c.name }}</a></li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>Нічого не знайдено.</p>
+{% endif %}
+{% endblock %}

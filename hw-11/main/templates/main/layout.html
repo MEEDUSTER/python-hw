@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Країни світу{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header>
+    <div class="wrap">
+        <h1><a href="{% url 'country_list' %}">Країни світу</a></h1>
+        <nav>
+            <a href="{% url 'country_list' %}" {% if page == "countries" %}class="active"{% endif %}>Усі країни</a>
+            <a href="{% url 'region_list' %}" {% if page == "regions" %}class="active"{% endif %}>Регіони</a>
+            <a href="{% url 'language_list' %}" {% if page == "languages" %}class="active"{% endif %}>Країни за мовою</a>
+        </nav>
+    </div>
+</header>
+<div class="wrap">
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    {% if source %}<p class="hint">Дані взято з: {{ source }}</p>{% endif %}
+</div>
+</body>
+</html>

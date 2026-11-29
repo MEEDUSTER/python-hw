@@ -1,0 +1,10 @@
+{% extends "main/layout.html" %}
+{% block title %}Регіони{% endblock %}
+{% block content %}
+<h2>Регіони світу</h2>
+<ul>
+    {% for r in regions %}
+    <li><a href="{% url 'region_detail' r.key %}">{{ r.name }}</a> <span class="hint">({{ r.key }})</span></li>
+    {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,9 @@
+<form method="get" action="{% url 'language_list' %}" class="search">
+    <label for="lang">Оберіть мову:</label>
+    <select name="lang" id="lang">
+        {% for code, code3, name in languages %}
+        <option value="{{ code }}" {% if lang and lang.0 == code %}selected{% endif %}>{{ name }} ({{ code }})</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Показати країни</button>
+</form>

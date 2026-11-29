@@ -1,0 +1,11 @@
+{% extends "main/layout.html" %}
+{% block title %}Країни за мовою{% endblock %}
+{% block content %}
+<h2>Країни за мовою</h2>
+{% include "main/lang_form.html" %}
+<ul>
+    {% for code, code3, name in languages %}
+    <li><a href="{% url 'language_detail' code %}">{{ name }}</a> <span class="hint">({{ code }})</span></li>
+    {% endfor %}
+</ul>
+{% endblock %}

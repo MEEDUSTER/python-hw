@@ -1,0 +1,21 @@
+{% extends "main/layout.html" %}
+{% block title %}{{ lang.2 }} мова{% endblock %}
+{% block content %}
+<h2>Мова: {{ lang.2 }} ({{ lang.0 }})</h2>
+{% include "main/lang_form.html" %}
+<p>Країн, де розмовляють цією мовою: <b>{{ countries|length }}</b></p>
+{% if countries %}
+<table>
+    <tr><th>Країна</th><th>Столиця</th><th>Регіон</th></tr>
+    {% for c in countries %}
+    <tr>
+        <td><a href="{% url 'country_detail' c.code %}">{{ c.name }}</a></td>
+        <td>{{ c.capital|default:"-" }}</td>
+        <td>{{ c.region }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Не знайдено жодної країни.</p>
+{% endif %}
+{% endblock %}

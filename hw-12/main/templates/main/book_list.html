@@ -1,0 +1,48 @@
+{% extends "main/layout.html" %}
+
+{% block title %}Книги — Бібліотека{% endblock %}
+
+{% block content %}
+<h2>{% if mode == "available" %}Книги в наявності{% else %}Усі книги{% endif %}</h2>
+
+<p class="modes">
+    <a href="{% url 'book_list' %}" {% if mode == "all" %}class="active"{% endif %}>Усі книги</a>
+    <a href="{% url 'book_list' %}?mode=available" {% if mode == "available" %}class="active"{% endif %}>Книги в наявності</a>
+</p>
+
+{% if books %}
+<table>
+    <thead>
+        <tr>
+            <th>Назва</th>
+            <th>Автор</th>
+            <th>Рік</th>
+            <th>Стиль</th>
+            <th>Видавництво</th>
+            <th>Наявність</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for book in books %}
+        <tr>
+            <td><a href="{% url 'book_detail' book.pk %}">{{ book.title }}</a></td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.year }}</td>
+            <td>{{ book.genre }}</td>
+            <td>{{ book.publisher }}</td>
+            <td>
+                {% if book.is_available %}
+                <span class="badge yes">в наявності</span>
+                {% else %}
+                <span class="badge no">у читача</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<p class="hint">Всього: {{ books|length }}</p>
+{% else %}
+<p class="hint">{% if mode == "available" %}Зараз усі книги на руках у читачів.{% else %}Книг ще немає.{% endif %}</p>
+{% endif %}
+{% endblock %}

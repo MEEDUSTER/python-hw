@@ -1,0 +1,13 @@
+{% extends "main/layout.html" %}
+
+{% block title %}Видалення — Бібліотека{% endblock %}
+
+{% block content %}
+<h2>Видалити «{{ obj }}»?</h2>
+<p>Разом із записом видаляться і всі видачі, пов'язані з ним.</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Так, видалити</button>
+    <a href="{% url back_url %}">Скасувати</a>
+</form>
+{% endblock %}

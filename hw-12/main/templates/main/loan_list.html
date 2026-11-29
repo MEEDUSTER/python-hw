@@ -1,0 +1,29 @@
+{% extends "main/layout.html" %}
+
+{% block title %}Видані книги — Бібліотека{% endblock %}
+
+{% block content %}
+<h2>Книги на руках у читачів</h2>
+{% if loans %}
+<table>
+    <thead><tr><th>Книга</th><th>Читач</th><th>Видано</th><th></th></tr></thead>
+    <tbody>
+        {% for loan in loans %}
+        <tr>
+            <td><a href="{% url 'book_detail' loan.book.pk %}">{{ loan.book.title }}</a></td>
+            <td><a href="{% url 'reader_detail' loan.reader.pk %}">{{ loan.reader }}</a></td>
+            <td>{{ loan.date_taken|date:"d.m.Y" }}</td>
+            <td>
+                <form method="post" action="{% url 'loan_return' loan.pk %}" class="inline">
+                    {% csrf_token %}
+                    <button type="submit">Повернути</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="hint">Зараз усі книги в бібліотеці.</p>
+{% endif %}
+{% endblock %}

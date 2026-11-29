@@ -1,0 +1,28 @@
+{% extends "main/layout.html" %}
+
+{% block title %}Вхід — Бібліотека{% endblock %}
+
+{% block content %}
+<h2>Вхід</h2>
+{% if form.errors %}
+<p class="errorlist">Неправильний логін або пароль.</p>
+{% endif %}
+{% if next and user.is_authenticated %}
+<p class="hint">У вас немає доступу до цієї сторінки. Увійдіть під іншим користувачем.</p>
+{% elif next %}
+<p class="hint">Щоб переглянути сторінку, потрібно увійти.</p>
+{% endif %}
+<form method="post" action="{% url 'login' %}">
+    {% csrf_token %}
+    <p>
+        <label for="id_username">Логін</label>
+        <input type="text" name="username" id="id_username" autofocus required>
+    </p>
+    <p>
+        <label for="id_password">Пароль</label>
+        <input type="password" name="password" id="id_password" required>
+    </p>
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit">Увійти</button>
+</form>
+{% endblock %}

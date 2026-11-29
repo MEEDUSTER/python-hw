@@ -1,0 +1,59 @@
+{% extends "main/layout.html" %}
+
+{% block title %}{{ book.title }} — Бібліотека{% endblock %}
+
+{% block content %}
+<h2>{{ book.title }}</h2>
+
+<table class="info">
+    <tr><th>Автор</th><td>{{ book.author }}</td></tr>
+    <tr><th>Рік видання</th><td>{{ book.year }}</td></tr>
+    <tr><th>Стиль</th><td>{{ book.genre }}</td></tr>
+    <tr><th>Видавництво</th><td>{{ book.publisher }}{% if book.publisher.city %}, {{ book.publisher.city }}{% endif %}</td></tr>
+    <tr>
+        <th>Наявність</th>
+        <td>
+            {% if loan %}
+            <span class="badge no">у читача</span>
+            з {{ loan.date_taken|date:"d.m.Y" }}
+            {% if perms.main.view_reader %}— <a href="{% url 'reader_detail' loan.reader.pk %}">{{ loan.reader }}</a>{% endif %}
+            {% else %}
+            <span class="badge yes">в наявності</span>
+            {% endif %}
+        </td>
+    </tr>
+</table>
+
+<p class="actions">
+    {% if loan %}
+        {% if perms.main.change_loan %}
+        <form method="post" action="{% url 'loan_return' loan.pk %}" class="inline">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.path }}">
+            <button type="submit">Повернути книгу</button>
+        </form>
+        {% endif %}
+    {% else %}
+        {% if perms.main.add_loan %}<a href="{% url 'book_issue' book.pk %}">Видати читачу</a>{% endif %}
+    {% endif %}
+    {% if perms.main.change_book %}<a href="{% url 'book_edit' book.pk %}">Змінити</a>{% endif %}
+    {% if perms.main.delete_book and not loan %}<a href="{% url 'book_delete' book.pk %}">Видалити</a>{% endif %}
+    <a href="{% url 'book_list' %}">До списку книг</a>
+</p>
+
+{% if history %}
+<h3>Історія видач</h3>
+<table>
+    <thead><tr><th>Читач</th><th>Видано</th><th>Повернено</th></tr></thead>
+    <tbody>
+        {% for l in history %}
+        <tr>
+            <td><a href="{% url 'reader_detail' l.reader.pk %}">{{ l.reader }}</a></td>
+            <td>{{ l.date_taken|date:"d.m.Y" }}</td>
+            <td>{% if l.date_returned %}{{ l.date_returned|date:"d.m.Y" }}{% else %}ще у читача{% endif %}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+{% endblock %}

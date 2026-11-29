@@ -1,0 +1,45 @@
+<h3>Книги на руках</h3>
+{% if current %}
+<table>
+    <thead><tr><th>Книга</th><th>Автор</th><th>Видано</th>{% if show_return %}<th></th>{% endif %}</tr></thead>
+    <tbody>
+        {% for loan in current %}
+        <tr>
+            <td>{% if perms.main.view_book %}<a href="{% url 'book_detail' loan.book.pk %}">{{ loan.book.title }}</a>{% else %}{{ loan.book.title }}{% endif %}</td>
+            <td>{{ loan.book.author }}</td>
+            <td>{{ loan.date_taken|date:"d.m.Y" }}</td>
+            {% if show_return %}
+            <td>
+                <form method="post" action="{% url 'loan_return' loan.pk %}" class="inline">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.path }}">
+                    <button type="submit">Повернути</button>
+                </form>
+            </td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="hint">Зараз книг на руках немає.</p>
+{% endif %}
+
+<h3>Вже повернені</h3>
+{% if returned %}
+<table>
+    <thead><tr><th>Книга</th><th>Автор</th><th>Видано</th><th>Повернено</th></tr></thead>
+    <tbody>
+        {% for loan in returned %}
+        <tr>
+            <td>{{ loan.book.title }}</td>
+            <td>{{ loan.book.author }}</td>
+            <td>{{ loan.date_taken|date:"d.m.Y" }}</td>
+            <td>{{ loan.date_returned|date:"d.m.Y" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="hint">Поки нічого.</p>
+{% endif %}

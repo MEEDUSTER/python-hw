@@ -1,0 +1,14 @@
+{% extends "main/layout.html" %}
+
+{% block title %}Видача книги — Бібліотека{% endblock %}
+
+{% block content %}
+<h2>Видати книгу «{{ book.title }}»</h2>
+<p class="hint">{{ book.author }}, {{ book.year }}. Дата видачі — сьогодні.</p>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Видати</button>
+    <a href="{% url 'book_detail' book.pk %}">Скасувати</a>
+</form>
+{% endblock %}

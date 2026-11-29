@@ -1,0 +1,22 @@
+{% extends "main/layout.html" %}
+
+{% block title %}{{ reader }} — Бібліотека{% endblock %}
+
+{% block content %}
+<h2>{{ reader.first_name }} {{ reader.last_name }}</h2>
+
+<table class="info">
+    <tr><th>Контактний телефон</th><td>{{ reader.phone }}</td></tr>
+    <tr><th>Email</th><td>{{ reader.email }}</td></tr>
+    <tr><th>Дата запису</th><td>{{ reader.joined_date|date:"d.m.Y" }}</td></tr>
+    <tr><th>Логін на сайті</th><td>{% if reader.user %}{{ reader.user.username }}{% else %}немає{% endif %}</td></tr>
+</table>
+
+<p class="actions">
+    {% if perms.main.change_reader %}<a href="{% url 'reader_edit' reader.pk %}">Змінити</a>{% endif %}
+    {% if perms.main.delete_reader %}<a href="{% url 'reader_delete' reader.pk %}">Видалити</a>{% endif %}
+    <a href="{% url 'reader_list' %}">До списку читачів</a>
+</p>
+
+{% include "main/loans_table.html" with show_return=perms.main.change_loan %}
+{% endblock %}

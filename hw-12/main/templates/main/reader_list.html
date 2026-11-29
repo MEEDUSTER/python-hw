@@ -1,0 +1,33 @@
+{% extends "main/layout.html" %}
+
+{% block title %}Читачі — Бібліотека{% endblock %}
+
+{% block content %}
+<h2>Читачі</h2>
+{% if readers %}
+<table>
+    <thead>
+        <tr>
+            <th>Прізвище, ім'я</th>
+            <th>Контактний телефон</th>
+            <th>Email</th>
+            <th>Дата запису</th>
+            <th>Книг на руках</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for reader in readers %}
+        <tr>
+            <td><a href="{% url 'reader_detail' reader.pk %}">{{ reader.last_name }} {{ reader.first_name }}</a></td>
+            <td>{{ reader.phone }}</td>
+            <td>{{ reader.email }}</td>
+            <td>{{ reader.joined_date|date:"d.m.Y" }}</td>
+            <td>{{ reader.current_loans.count }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="hint">Читачів ще немає.</p>
+{% endif %}
+{% endblock %}

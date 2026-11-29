@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Бібліотека{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header>
+    <div class="wrap">
+        <div class="top">
+            <h1><a href="{% url 'home' %}">Бібліотека</a></h1>
+            {% if user.is_authenticated %}
+            <div class="user">
+                {{ user.get_full_name|default:user.username }}
+                <form method="post" action="{% url 'logout' %}" class="logout">
+                    {% csrf_token %}
+                    <button type="submit">Вийти</button>
+                </form>
+            </div>
+            {% endif %}
+        </div>
+        {% if user.is_authenticated %}
+        <nav>
+            {% if perms.main.view_book %}
+            <a href="{% url 'book_list' %}" {% if page == "books" %}class="active"{% endif %}>Книги</a>
+            {% endif %}
+            {% if user.reader %}
+            <a href="{% url 'my_books' %}" {% if page == "my" %}class="active"{% endif %}>Мої книги</a>
+            {% endif %}
+            {% if perms.main.view_loan %}
+            <a href="{% url 'loan_list' %}" {% if page == "loans" %}class="active"{% endif %}>Видані книги</a>
+            {% endif %}
+            {% if perms.main.view_reader %}
+            <a href="{% url 'reader_list' %}" {% if page == "readers" %}class="active"{% endif %}>Читачі</a>
+            {% endif %}
+            {% if perms.main.add_book %}
+            <a href="{% url 'book_add' %}" {% if page == "book_add" %}class="active"{% endif %}>Додати книгу</a>
+            {% endif %}
+            {% if perms.main.add_reader %}
+            <a href="{% url 'reader_add' %}" {% if page == "reader_add" %}class="active"{% endif %}>Записати читача</a>
+            {% endif %}
+            {% if user.is_staff %}
+            <a href="{% url 'admin:index' %}">Адмінка</a>
+            {% endif %}
+        </nav>
+        {% endif %}
+    </div>
+</header>
+<div class="wrap">
+    <main>
+        {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+            <li class="{{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+</div>
+</body>
+</html>

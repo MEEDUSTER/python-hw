@@ -1,0 +1,13 @@
+{% extends "main/layout.html" %}
+
+{% block title %}Мої книги — Бібліотека{% endblock %}
+
+{% block content %}
+<h2>Мої книги</h2>
+{% if reader %}
+<p class="hint">Читач: {{ reader.first_name }} {{ reader.last_name }}, записаний {{ reader.joined_date|date:"d.m.Y" }}.</p>
+{% include "main/loans_table.html" with show_return=False %}
+{% else %}
+<p class="hint">Ваш акаунт не прив'язаний до читацького квитка. Зверніться до бібліотекаря.</p>
+{% endif %}
+{% endblock %}

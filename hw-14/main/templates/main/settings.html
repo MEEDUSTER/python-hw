@@ -1,0 +1,29 @@
+{% extends "main/layout.html" %}
+
+{% block content %}
+<h2>{{ t.nav_settings }}</h2>
+
+<h3>{{ t.theme }}</h3>
+<p class="modes">
+    <a href="{% url 'set_theme' 'light' %}?next={% url 'settings' %}" {% if theme == "light" %}class="active"{% endif %}>{{ t.theme_light }}</a>
+    <a href="{% url 'set_theme' 'dark' %}?next={% url 'settings' %}" {% if theme == "dark" %}class="active"{% endif %}>{{ t.theme_dark }}</a>
+</p>
+
+<h3>{{ t.language }}</h3>
+<p class="modes">
+    {% for code, title in langs.items %}
+    <a href="{% url 'set_lang' code %}?next={% url 'settings' %}" {% if code == lang %}class="active"{% endif %}>{{ title }}</a>
+    {% endfor %}
+</p>
+
+<h3>{{ t.name }}</h3>
+{% if user_name %}
+<form method="post" action="{% url 'forget_name' %}">
+    {% csrf_token %}
+    <b>{{ user_name }}</b>
+    <button type="submit">{{ t.forget_name }}</button>
+</form>
+{% else %}
+<p>{{ t.no_name }} — <a href="{% url 'index' %}">{{ t.nav_home }}</a></p>
+{% endif %}
+{% endblock %}

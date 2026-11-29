@@ -1,0 +1,24 @@
+{% extends "main/layout.html" %}
+
+{% block content %}
+{% if name %}
+    <h2>{{ greeting }}</h2>
+    <p>{{ visits }}</p>
+    <form method="post" action="{% url 'forget_name' %}">
+        {% csrf_token %}
+        <button type="submit">{{ t.forget_name }}</button>
+    </form>
+{% else %}
+    <h2>{{ t.ask_name }}</h2>
+    <form method="post">
+        {% csrf_token %}
+        <p>
+            <label for="id_name">{{ t.name_label }}</label>
+            <input type="text" name="name" id="id_name" maxlength="30" autofocus>
+        </p>
+        {% if error %}<p class="error">{{ error }}</p>{% endif %}
+        <button type="submit">{{ t.save }}</button>
+        <p class="hint">{{ t.name_saved_hint }}</p>
+    </form>
+{% endif %}
+{% endblock %}

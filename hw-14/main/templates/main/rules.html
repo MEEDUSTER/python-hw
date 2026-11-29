@@ -1,0 +1,18 @@
+{% extends "main/layout.html" %}
+
+{% block content %}
+<h2>{{ t.rules_title }}</h2>
+<ol>
+    {% for line in t.rules_text %}
+    <li>{{ line }}</li>
+    {% endfor %}
+</ol>
+{% if accepted %}
+<p class="ok">{{ t.rules_accepted }}</p>
+{% else %}
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">{{ t.accept }}</button>
+</form>
+{% endif %}
+{% endblock %}

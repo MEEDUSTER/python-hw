@@ -1,0 +1,232 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #222;
+    background: #f4f4f4;
+}
+
+.wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 16px 40px;
+}
+
+header {
+    background: #1f4b3a;
+    color: #fff;
+    padding: 16px 0 0;
+}
+
+header h1 {
+    margin: 0 0 12px;
+    font-size: 24px;
+    font-weight: normal;
+}
+
+header h1 a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* перемикачі мови і теми в шапці */
+.switch a {
+    color: #e8f0ec;
+    text-decoration: none;
+    padding: 4px 8px;
+    margin-left: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    font-size: 14px;
+}
+
+.switch a.active,
+.switch a:hover {
+    background: #fff;
+    color: #1f4b3a;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+nav a {
+    color: #e8f0ec;
+    text-decoration: none;
+    padding: 10px 12px;
+    display: inline-block;
+}
+
+nav a:hover,
+nav a.active {
+    background: #16382c;
+    color: #fff;
+}
+
+main {
+    background: #fff;
+    padding: 24px;
+    margin-top: 16px;
+    border: 1px solid #ddd;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 22px;
+}
+
+h3 {
+    margin-top: 24px;
+}
+
+form p {
+    margin: 0 0 14px;
+}
+
+label {
+    display: block;
+    margin-bottom: 4px;
+}
+
+input[type="text"] {
+    width: 100%;
+    max-width: 420px;
+    box-sizing: border-box;
+    padding: 6px 8px;
+    font-size: 16px;
+}
+
+button {
+    padding: 8px 16px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.error {
+    color: #a40000;
+}
+
+.ok {
+    color: #1f4b3a;
+}
+
+.hint {
+    color: #555;
+    font-size: 14px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: #eef3f0;
+}
+
+table.info {
+    width: auto;
+    margin-bottom: 16px;
+}
+
+table.info th {
+    width: 260px;
+}
+
+.modes a {
+    display: inline-block;
+    padding: 6px 12px;
+    margin-right: 6px;
+    border: 1px solid #1f4b3a;
+    color: #1f4b3a;
+    text-decoration: none;
+}
+
+.modes a.active {
+    background: #1f4b3a;
+    color: #fff;
+}
+
+/* --- темна тема --- */
+
+body.theme-dark {
+    color: #ddd;
+    background: #161a18;
+}
+
+.theme-dark header {
+    background: #0f2a20;
+}
+
+.theme-dark main {
+    background: #222826;
+    border-color: #333;
+}
+
+.theme-dark a {
+    color: #7fd1a8;
+}
+
+.theme-dark nav a,
+.theme-dark .switch a {
+    color: #cfe3d8;
+}
+
+.theme-dark .switch a.active,
+.theme-dark .switch a:hover {
+    color: #0f2a20;
+}
+
+.theme-dark th {
+    background: #2c3632;
+}
+
+.theme-dark th,
+.theme-dark td {
+    border-color: #444;
+}
+
+.theme-dark .hint {
+    color: #aaa;
+}
+
+.theme-dark .error {
+    color: #ff8080;
+}
+
+.theme-dark .ok {
+    color: #7fd1a8;
+}
+
+.theme-dark .modes a {
+    border-color: #7fd1a8;
+    color: #7fd1a8;
+}
+
+.theme-dark .modes a.active {
+    background: #7fd1a8;
+    color: #161a18;
+}
+
+.theme-dark input[type="text"],
+.theme-dark button {
+    background: #2c3632;
+    color: #eee;
+    border: 1px solid #555;
+}

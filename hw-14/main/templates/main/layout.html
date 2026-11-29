@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ t.site_title }}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="theme-{{ theme }}">
+<header>
+    <div class="wrap">
+        <div class="top">
+            <h1><a href="{% url 'index' %}">{{ t.site_title }}</a></h1>
+            <div class="switch">
+                {% for code, title in langs.items %}
+                <a href="{% url 'set_lang' code %}?next={{ request.get_full_path|urlencode }}" {% if code == lang %}class="active"{% endif %}>{{ code|upper }}</a>
+                {% endfor %}
+                {% if theme == "dark" %}
+                <a href="{% url 'set_theme' 'light' %}?next={{ request.get_full_path|urlencode }}">☀ {{ t.theme_light }}</a>
+                {% else %}
+                <a href="{% url 'set_theme' 'dark' %}?next={{ request.get_full_path|urlencode }}">☾ {{ t.theme_dark }}</a>
+                {% endif %}
+            </div>
+        </div>
+        <nav>
+            <a href="{% url 'index' %}" {% if page == "home" %}class="active"{% endif %}>{{ t.nav_home }}</a>
+            <a href="{% url 'settings' %}" {% if page == "settings" %}class="active"{% endif %}>{{ t.nav_settings }}</a>
+            <a href="{% url 'statistics' %}" {% if page == "stats" %}class="active"{% endif %}>{{ t.nav_stats }}</a>
+            <a href="{% url 'history' %}" {% if page == "history" %}class="active"{% endif %}>{{ t.nav_history }}</a>
+            <a href="{% url 'rules' %}" {% if page == "rules" %}class="active"{% endif %}>{{ t.nav_rules }}</a>
+        </nav>
+    </div>
+</header>
+<div class="wrap">
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</div>
+</body>
+</html>

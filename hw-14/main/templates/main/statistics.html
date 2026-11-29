@@ -1,0 +1,13 @@
+{% extends "main/layout.html" %}
+
+{% block content %}
+<h2>{{ t.nav_stats }}</h2>
+<table class="info">
+    <tr><th>{{ t.name }}</th><td>{{ name }}</td></tr>
+    <tr><th>{{ t.total_visits }}</th><td>{{ visits }}</td></tr>
+    <tr><th>{{ t.current_theme }}</th><td>{{ theme_name }}</td></tr>
+    <tr><th>{{ t.current_lang }}</th><td>{{ lang_name }}</td></tr>
+    <tr><th>{{ t.last_visit }}</th><td>{{ last_visit }}</td></tr>
+</table>
+<p class="hint">{{ t.stats_note }}</p>
+{% endblock %}

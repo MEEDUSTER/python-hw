@@ -1,0 +1,16 @@
+{% extends "main/layout.html" %}
+
+{% block content %}
+<h2>{{ t.history_title }}</h2>
+<p class="hint">{{ t.history_note }}</p>
+{% if items %}
+<table>
+    <tr><th>#</th><th>{{ t.time }}</th><th>{{ t.page }}</th></tr>
+    {% for item in items %}
+    <tr><td>{{ forloop.counter }}</td><td>{{ item.time }}</td><td><a href="{{ item.path }}">{{ item.path }}</a></td></tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>{{ t.history_empty }}</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,24 @@
+{% if sales %}
+<table>
+    <tr>
+        {% if show_product %}<th>Товар</th>{% endif %}
+        <th>Дата</th>
+        {% if show_buyer %}<th>Покупець</th>{% endif %}
+        {% if show_seller %}<th>Продавець</th>{% endif %}
+        <th>К-сть</th>
+        <th>Сума, грн</th>
+    </tr>
+    {% for sale in sales %}
+    <tr>
+        {% if show_product %}<td><a href="{% url 'product_detail' sale.product.pk %}">{{ sale.product.name }}</a></td>{% endif %}
+        <td>{{ sale.date|date:"d.m.Y" }}</td>
+        {% if show_buyer %}<td><a href="{% url 'buyer_detail' sale.buyer.pk %}">{{ sale.buyer }}</a></td>{% endif %}
+        {% if show_seller %}<td><a href="{% url 'seller_detail' sale.seller.pk %}">{{ sale.seller }}</a><br><span class="hint">{{ sale.seller.get_position_display }}</span></td>{% endif %}
+        <td>{{ sale.quantity }}</td>
+        <td>{{ sale.amount }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Продажів не знайдено.</p>
+{% endif %}

@@ -1,0 +1,28 @@
+{% extends "main/layout.html" %}
+
+{% block title %}{{ seller }} — Продажі фірми{% endblock %}
+
+{% block content %}
+<h2>Продавець: {{ seller }}</h2>
+<table class="info">
+    <tr><th>Посада</th><td>{{ seller.get_position_display }}</td></tr>
+    <tr><th>Дата працевлаштування</th><td>{{ seller.hired|date:"d.m.Y" }}</td></tr>
+    <tr><th>Телефон</th><td>{{ seller.phone }}</td></tr>
+    <tr><th>Email</th><td>{{ seller.email }}</td></tr>
+    <tr><th>Усього продажів</th><td>{{ total.count }} ({{ total.qty|default:0 }} шт.) на {{ total.amount|default:0 }} грн</td></tr>
+</table>
+
+{% if by_product %}
+<h3>Продано по товарах</h3>
+<table>
+    <tr><th>Товар</th><th>Шт.</th><th>Сума, грн</th></tr>
+    {% for row in by_product %}
+    <tr><td>{{ row.product__name }}</td><td>{{ row.qty }}</td><td>{{ row.amount }}</td></tr>
+    {% endfor %}
+</table>
+{% endif %}
+
+<h3>Що продав, кому і коли</h3>
+{% include "main/sales_table.html" with show_product=True show_buyer=True %}
+<p><a href="{% url 'seller_list' %}">← До списку продавців</a></p>
+{% endblock %}

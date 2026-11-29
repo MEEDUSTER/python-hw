@@ -1,0 +1,27 @@
+{% extends "main/layout.html" %}
+
+{% block title %}Звіт продажів — Продажі фірми{% endblock %}
+
+{% block content %}
+<h2>Які товари, коли, ким і в якого продавця були куплені</h2>
+
+<form method="get" class="filters">
+    {% for field in form %}
+    <div>
+        {{ field.label_tag }}
+        {{ field }}
+    </div>
+    {% endfor %}
+    <div>
+        <button type="submit">Показати</button>
+        <a href="{% url 'sales_report' %}">Скинути</a>
+    </div>
+</form>
+
+<p class="hint">
+    Знайдено продажів: {{ total.count }}, товарів: {{ total.qty|default:0 }} шт.,
+    на суму {{ total.amount|default:0 }} грн.
+</p>
+
+{% include "main/sales_table.html" with show_product=True show_buyer=True show_seller=True %}
+{% endblock %}

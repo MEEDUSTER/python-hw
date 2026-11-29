@@ -1,0 +1,48 @@
+{% extends "main/layout.html" %}
+
+{% block title %}Статистика — Продажі фірми{% endblock %}
+
+{% block content %}
+<h2>Статистика</h2>
+<p>Усього продажів: {{ total.count }}, на суму {{ total.amount|default:0 }} грн.</p>
+
+<h3>Продавці</h3>
+<table>
+    <tr><th>Продавець</th><th>Посада</th><th>Продажів</th><th>Сума, грн</th></tr>
+    {% for s in sellers %}
+    <tr>
+        <td><a href="{% url 'seller_detail' s.pk %}">{{ s }}</a></td>
+        <td>{{ s.get_position_display }}</td>
+        <td>{{ s.sales_count }}</td>
+        <td>{{ s.sales_sum|default:0 }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Товари</h3>
+<table>
+    <tr><th>Товар</th><th>Продажів</th><th>Продано, шт.</th><th>Сума, грн</th><th>Залишок</th></tr>
+    {% for p in products %}
+    <tr>
+        <td><a href="{% url 'product_detail' p.pk %}">{{ p.name }}</a></td>
+        <td>{{ p.sales_count }}</td>
+        <td>{{ p.sold_qty|default:0 }}</td>
+        <td>{{ p.sales_sum|default:0 }}</td>
+        <td>{{ p.stock }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Покупці</h3>
+<table>
+    <tr><th>Покупець</th><th>Покупок</th><th>Сума, грн</th><th>Остання покупка</th></tr>
+    {% for b in buyers %}
+    <tr>
+        <td><a href="{% url 'buyer_detail' b.pk %}">{{ b }}</a></td>
+        <td>{{ b.sales_count }}</td>
+        <td>{{ b.sales_sum|default:0 }}</td>
+        <td>{{ b.last_date|date:"d.m.Y"|default:"—" }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

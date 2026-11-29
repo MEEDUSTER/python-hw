@@ -1,0 +1,21 @@
+{% extends "main/layout.html" %}
+
+{% block title %}Покупці — Продажі фірми{% endblock %}
+
+{% block content %}
+<h2>Покупці</h2>
+<table>
+    <tr><th>Покупець</th><th>Телефон</th><th>Email</th><th>Покупок</th><th>Сума, грн</th></tr>
+    {% for b in buyers %}
+    <tr>
+        <td><a href="{% url 'buyer_detail' b.pk %}">{{ b }}</a></td>
+        <td>{{ b.phone }}</td>
+        <td>{{ b.email }}</td>
+        <td>{{ b.sales_count }}</td>
+        <td>{{ b.sales_sum|default:0 }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">Покупців ще немає.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

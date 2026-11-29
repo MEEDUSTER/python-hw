@@ -1,0 +1,18 @@
+{% extends "main/layout.html" %}
+
+{% block title %}{{ buyer }} — Продажі фірми{% endblock %}
+
+{% block content %}
+<h2>Покупець: {{ buyer }}</h2>
+<table class="info">
+    <tr><th>Ім'я</th><td>{{ buyer.first_name }}</td></tr>
+    <tr><th>Прізвище</th><td>{{ buyer.last_name }}</td></tr>
+    <tr><th>Телефон</th><td>{{ buyer.phone }}</td></tr>
+    <tr><th>Email</th><td>{{ buyer.email }}</td></tr>
+    <tr><th>Куплено товарів</th><td>{{ total.qty|default:0 }} шт. на {{ total.amount|default:0 }} грн</td></tr>
+</table>
+
+<h3>Що купив, коли і в якого продавця</h3>
+{% include "main/sales_table.html" with show_product=True show_seller=True %}
+<p><a href="{% url 'buyer_list' %}">← До списку покупців</a></p>
+{% endblock %}

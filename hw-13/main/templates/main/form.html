@@ -1,0 +1,13 @@
+{% extends "main/layout.html" %}
+
+{% block title %}{{ title }} — Продажі фірми{% endblock %}
+
+{% block content %}
+<h2>{{ title }}</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Зберегти</button>
+    <a href="{% url back %}">Скасувати</a>
+</form>
+{% endblock %}

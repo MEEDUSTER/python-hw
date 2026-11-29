@@ -1,0 +1,17 @@
+{% extends "main/layout.html" %}
+
+{% block title %}{{ product.name }} — Продажі фірми{% endblock %}
+
+{% block content %}
+<h2>Товар: {{ product.name }}</h2>
+<table class="info">
+    <tr><th>Опис</th><td>{{ product.description|default:"—" }}</td></tr>
+    <tr><th>Ціна</th><td>{{ product.price }} грн</td></tr>
+    <tr><th>На складі</th><td>{{ product.stock }} шт.</td></tr>
+    <tr><th>Продано</th><td>{{ total.qty|default:0 }} шт. на {{ total.amount|default:0 }} грн</td></tr>
+</table>
+
+<h3>Хто купив, коли і в кого</h3>
+{% include "main/sales_table.html" with show_buyer=True show_seller=True %}
+<p><a href="{% url 'product_list' %}">← До списку товарів</a></p>
+{% endblock %}

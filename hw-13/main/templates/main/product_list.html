@@ -1,0 +1,22 @@
+{% extends "main/layout.html" %}
+
+{% block title %}Товари — Продажі фірми{% endblock %}
+
+{% block content %}
+<h2>Товари</h2>
+<table>
+    <tr><th>Назва</th><th>Опис</th><th>Ціна, грн</th><th>На складі</th><th>Продано, шт.</th><th>Сума, грн</th></tr>
+    {% for p in products %}
+    <tr>
+        <td><a href="{% url 'product_detail' p.pk %}">{{ p.name }}</a></td>
+        <td>{{ p.description|truncatechars:60 }}</td>
+        <td>{{ p.price }}</td>
+        <td>{{ p.stock }}</td>
+        <td>{{ p.sold_qty|default:0 }}</td>
+        <td>{{ p.sales_sum|default:0 }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6">Товарів ще немає.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

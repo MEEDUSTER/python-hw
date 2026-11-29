@@ -1,0 +1,23 @@
+{% extends "main/layout.html" %}
+
+{% block title %}Продавці — Продажі фірми{% endblock %}
+
+{% block content %}
+<h2>Продавці</h2>
+<table>
+    <tr><th>Продавець</th><th>Посада</th><th>Працює з</th><th>Телефон</th><th>Email</th><th>Продажів</th><th>Сума, грн</th></tr>
+    {% for s in sellers %}
+    <tr>
+        <td><a href="{% url 'seller_detail' s.pk %}">{{ s }}</a></td>
+        <td>{{ s.get_position_display }}</td>
+        <td>{{ s.hired|date:"d.m.Y" }}</td>
+        <td>{{ s.phone }}</td>
+        <td>{{ s.email }}</td>
+        <td>{{ s.sales_count }}</td>
+        <td>{{ s.sales_sum|default:0 }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="7">Продавців ще немає.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Продажі фірми{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header>
+    <div class="wrap">
+        <h1><a href="{% url 'sales_report' %}">Продажі фірми</a></h1>
+        <nav>
+            <a href="{% url 'sales_report' %}" {% if page == "sales" %}class="active"{% endif %}>Звіт продажів</a>
+            <a href="{% url 'stats' %}" {% if page == "stats" %}class="active"{% endif %}>Статистика</a>
+            <a href="{% url 'buyer_list' %}" {% if page == "buyers" %}class="active"{% endif %}>Покупці</a>
+            <a href="{% url 'seller_list' %}" {% if page == "sellers" %}class="active"{% endif %}>Продавці</a>
+            <a href="{% url 'product_list' %}" {% if page == "products" %}class="active"{% endif %}>Товари</a>
+            <a href="{% url 'sale_add' %}" {% if page == "sale_add" %}class="active"{% endif %}>+ Продаж</a>
+            <a href="{% url 'buyer_add' %}" {% if page == "buyer_add" %}class="active"{% endif %}>+ Покупець</a>
+            <a href="{% url 'seller_add' %}" {% if page == "seller_add" %}class="active"{% endif %}>+ Продавець</a>
+            <a href="{% url 'product_add' %}" {% if page == "product_add" %}class="active"{% endif %}>+ Товар</a>
+        </nav>
+    </div>
+</header>
+<div class="wrap">
+    <main>
+        {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+            <li class="{{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+</div>
+</body>
+</html>
